@@ -1,5 +1,5 @@
 import asyncio
-from pathlib import Path
+from aiopath import AsyncPath
 import argparse
 
 from filefuncs import *
@@ -12,10 +12,10 @@ async def main():
     parser.add_argument("output", help="Шлях до цільової папки")
     args = parser.parse_args()
 
-    source_folder = Path(args.source)
-    output_folder = Path(args.output)
+    source_folder = AsyncPath(args.source)
+    output_folder = AsyncPath(args.output)
 
-    if not source_folder.exists():
+    if not await source_folder.exists():
         print("Вихідна папка не існує.")
         return
 
